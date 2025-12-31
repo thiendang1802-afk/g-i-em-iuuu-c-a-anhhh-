@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Gửi em iuuu 💗</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#ffd6e8,#ffeef6);
+  font-family:'Poppins',sans-serif;
+  color:#5a2a42;
+}
+
+/* CARD */
+.card{
+  width:92%;
+  max-width:420px;
+  background:#fff;
+  border-radius:24px;
+  padding:24px;
+  box-shadow:0 20px 50px rgba(0,0,0,.15);
+  text-align:center;
+}
+
+/* ẨN CONTENT NGAY TỪ ĐẦU */
+#contentBox{
+  display:none;
+}
+
+/* LOGIN */
+h2{
+  font-family:'Playfair Display',serif;
+  margin-bottom:8px;
+}
+
+.subtitle{
+  font-size:14px;
+  opacity:.7;
+  margin-bottom:20px;
+}
+
+input{
+  width:100%;
+  padding:12px;
+  margin-bottom:14px;
+  border:none;
+  border-radius:14px;
+  background:#f7e1ec;
+  text-align:center;
+}
+
+button{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:14px;
+  background:#d16b9c;
+  color:#fff;
+  font-size:15px;
+  cursor:pointer;
+}
+
+#error{
+  margin-top:10px;
+  font-size:13px;
+  color:#ff4d6d;
+}
+
+/* CAPTCHA checkbox kiểu reCAPTCHA */
+.captcha-box {
+  display: flex;
+  align-items: center;
+  border: 2px solid #d1d1d1;
+  border-radius: 6px;
+  padding: 10px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  user-select: none;
+  background: #f7f7f7;
+  transition: border 0.3s, background 0.3s;
+}
+
+.captcha-box:hover {
+  border-color: #d16b9c;
+  background: #fff0f5;
+}
+
+.captcha-box input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin-right: 10px;
+  cursor: pointer;
+}
+
+.captcha-box label {
+  font-size: 14px;
+  color: #5a2a42;
+}
+
+/* CONTENT */
+.banner{
+  background:#f6c1d8;
+  padding:10px;
+  border-radius:16px;
+  margin-bottom:14px;
+  font-weight:600;
+}
+
+.hero{
+  position:relative;
+  border-radius:16px;
+  overflow:hidden;
+  margin-bottom:14px;
+}
+
+.hero img{
+  width:100%;
+  border-radius:16px;
+  transition: opacity 0.5s ease-in-out;
+}
+
+.nav{
+  display:flex;
+  justify-content:space-between;
+  margin:14px 0;
+}
+
+.nav button{
+  width:32%;
+  border-radius:12px;
+  background:#f1c4d8;
+  color:#5a2a42;
+}
+
+.nav button.active{
+  background:#d16b9c;
+  color:#fff;
+}
+
+.section{
+  display:none;
+  text-align:left;
+}
+
+/* Memory grid with description */
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* luôn 3 cột */
+  gap: 10px;
+}
+
+.memory-item {
+  text-align: center;
+}
+
+.memory-item img {
+  width: 100%;
+  border-radius: 12px;
+  transition: transform 0.3s;
+}
+
+.memory-item img:hover {
+  transform: scale(1.1);
+}
+
+.memory-item .desc {
+  font-size: 14px;          
+  font-weight: 600;         
+  margin-top: 6px;          
+  color: #d16b9c;           
+  text-align: center;
+  word-wrap: break-word;   /* xuống dòng khi dài */
+  white-space: normal;     /* không cắt dòng */
+}
+
+.footer{
+  margin-top:16px;
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div class="card" id="loginBox">
+  <h2>Helluuu em iu 💗</h2>
+  <div class="subtitle">Nếu không phải ĐỖ NGÂN HÀ vui lòng thoát!</div>
+  <input id="username" placeholder="Username">
+  <input id="password" type="password" placeholder="Password">
+
+  <!-- Checkbox kiểu reCAPTCHA -->
+  <div class="captcha-box">
+    <input type="checkbox" id="loverCheck">
+    <label for="loverCheck">Bạn có phải người yêuuuu anh Thiên thúi nhất hongggg 💗</label>
+  </div>
+
+  <button onclick="doLogin()">Đăng nhập</button>
+  <div id="error"></div>
+</div>
+
+<!-- CONTENT -->
+<div class="card" id="contentBox">
+
+  <div class="banner">Em đây òi my cục cứt đáng iuuu!</div>
+
+  <div class="hero">
+    <img id="heroImage" src="https://i.imgur.com/zn3kUbO.jpeg">
+  </div>
+
+  <div class="nav">
+    <button class="active" onclick="openTab('Home',this)">Home</button>
+    <button onclick="openTab('Memory',this)">Memory</button>
+    <button onclick="openTab('ReadMe',this)">Read Me</button>
+  </div>
+
+  <!-- Home section với video Google Drive -->
+  <div class="section" id="Home" style="display:block">
+    <p>Chúc mừng năm mới em iuu, ps phần READ ME xem sau New Year nhée 🌸</p>
+    <iframe 
+        src="https://drive.google.com/file/d/1Yz11nmJCUWLW6xVm-wWlZLKkNlGgCpDh/preview" 
+        style="width:100%; height:450px; border:0; border-radius:16px;" 
+        allowfullscreen 
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+    </iframe>
+  </div>
+
+  <!-- Memory section với 30 ảnh + description (giữ nguyên code) -->
+  <div class="section" id="Memory">
+    <div class="memory-grid">
+      <div class="memory-item"><img src="https://i.imgur.com/UVHzM01.jpeg"><p class="desc">Má ơi nhớ hong tấm này xinh vãi, mới nhìn vào như sét ái tình lun onion cry</p></div>
+  <div class="memory-item"><img src="https://i.postimg.cc/QBLDWpQw/IMG-7534.avif"><p class="desc">Tưởng là lần đầu đi chơi đúng hong, tấm này là anh lần đầu tỏ tình em bằng hộp quà nèeeee, quà anh chạy đôn chạy đáo tìm làm ó 🌸</p></div>
+  <div class="memory-item"><img src="https://i.postimg.cc/tJWTDg7z/94201A6F-CE53-4E3A-A883-138D3D18EEF3.jpg"><p class="desc">Này mới là lần đầu đi chơi nhá, về còn hỏi bạn t dễ thương vl anh nhớ nè:333 ✨</p></div>
+
+  <div class="memory-item"><img src="https://i.postimg.cc/Jh0zvxGG/IMG-8580.avif"><p class="desc">Còn cái này nhớ đâu không, hồi đi the Coffee House đó chụp đóoo 💕</p></div>
+  <div class="memory-item"><img src="https://i.postimg.cc/sXZDD2PR/IMG-9364.avif"><p class="desc">Lần đầu tiên em qua nhà anh cũng như là lần đầu tiên anh dẫn ngy về nhà đóooo, huhu anh xin lỗi lần đó làm em giận óoo 🌼</p></div>
+  <div class="memory-item"><img src="https://i.postimg.cc/RhKFG0qk/IMG-1040.jpg"><p class="desc">Ngày cuối cùng của năm học trông dễ thương thư sinh đồ ha cục vàng 🌟</p></div>
+
+  <div class="memory-item"><img src="https://i.postimg.cc/m2Whk76j/IMG-1068.avif"><p class="desc">HEHE hồi này là tốt nghiệp cấp 2 nè trông anh phố vlll 💐</p></div>
+  <div class="memory-item"><img src="https://i.postimg.cc/PJYxKqN1/IMG-2062.png"><p class="desc">Hết biết nói gì lun mình cùng làm lại nhé 🥰</p></div>
+  <div class="memory-item"><img src="https://i.postimg.cc/tCG7JFm5/IMG-2341.avif"><p class="desc">Đi tô tượng nè con đó còn ở trong phòng em nè 💫</p></div>
+
+  <div class="memory-item"><img src="https://i.postimg.cc/SNbjRcvb/IMG-2342.avif"><p class="desc">Our first daughterrrrrr, Evelyn i love you and your mommm 10 🌹</p></div>
+  <div class="memory-item"><img src="https://i.postimg.cc/02GjwrTs/IMG-3301.avif"><p class="desc">Lần này là đi ăn bingsu lúc anh chbi đi đánh giải nè lần đầu đi giải quốc gia xa em lâu vậy nhớ vclllll 🥳</p></div>
+  <div class="memory-item"><img src="https://i.postimg.cc/WbmzktB4/IMG-3620.avif"><p class="desc">Hình này là sau đi xem phim mà anh quên mất phim gì ròi :((( đáng iu quá nên bỏ vào 🌺</p></div>
+
+  <div class="memory-item"><img src="https://i.postimg.cc/TYj1DhzV/IMG-4328.avif"><p class="desc">Nè đố em nhớ lun này là ăn ở quán taco gần nhà xong là lần quay lại đầu tiên 💞</p></div>
+  <div class="memory-item"><img src="https://i.postimg.cc/rpsw3jKq/IMG-8073.avif"><p class="desc"> Lúc này Prom nè , trông em xinhhhhhh vaiiiiii lonnnnn ấy babii 🌷</p></div>
+  <div class="memory-item"><img src="https://i.postimg.cc/B61QQv5D/IMG-9584.avif"><p class="desc">Lần thứ 2 đi đánh giải nè chụp khoe với bé iu 🌟</p></div>
+
+  <div class="memory-item"><img src="https://i.postimg.cc/pTnXXdQn/IMG-9385.avif"><p class="desc">Quán cà phê mà a chụp hình cho em xấu quá nè, anh xin lỗi lần sau chụp đẹp hơn 🐱</p></div>
+  <div class="memory-item"><img src="https://i.postimg.cc/cCwHTJ6j/IMG-9759.png"><p class="desc">Tại anh đẹp trai còn em xinh gái nên anh bỏ vào 💌</p></div>
+  <div class="memory-item"><img src="https://i.postimg.cc/90ZM1fzd/E4A3648E-1C07-4B72-A301-A38F29E9191C.jpg"><p class="desc">Anh nhớ không nhầm là lúc này đi may con gaausuu, second childd 🌞</p></div>
+
+  <div class="memory-item"><img src="https://i.postimg.cc/sfhv3TKK/IMG-0259.avif"><p class="desc">Cộng 1 tấm đáng iu nên bỏ vào 🌈</p></div>
+  <div class="memory-item"><img src="https://i.postimg.cc/Hs1jnbPP/IMG-0757.avif"><p class="desc">Trời ơiiiiii officially quay lại nè, lần sau anh sẽ làm nó khủng khiếp hơn 😆</p></div>
+  <div class="memory-item"><img src="https://i.postimg.cc/C5k1JKzy/IMG-0978.jpg"><p class="desc">Cộng 2 thấy dễ thương nên bỏ vào hehe anh yêu em vợ ơiiii 🌹</p></div>
+
+  <div class="memory-item"><img src="https://i.postimg.cc/dtcD3GSW/IMG-2773.jpg"><p class="desc">Lần đầu tiên yêu xa nè sau sinh nhật babi lun 🥰</p></div>
+  <div class="memory-item"><img src="https://i.postimg.cc/RZMFQ4m3/IMG-4751.avif"><p class="desc">Finally we met after 4 months :33333 💫</p></div>
+  <div class="memory-item"><img src="https://i.postimg.cc/x10CynQb/IMG-6710.jpg"><p class="desc">Happy anni trước khi đi Mỹ 🌼</p></div>
+
+  <div class="memory-item"><img src="https://i.postimg.cc/KYj8wfRT/IMG-6697.avif"><p class="desc">Nhìn như cặp đôi sắp cưới nên bỏ vào 💖</p></div>
+  <div class="memory-item"><img src="https://i.postimg.cc/wj6vcgzc/IMG-5297.avif"><p class="desc">Giấy chứng nhận tình yêuuuu nèeeeee anh giữ kĩ vãi ò ✨</p></div>
+  <div class="memory-item"><img src="https://i.postimg.cc/4xJdbsGp/IMG-7389.jpg"><p class="desc">Bó hoa mãi không tàn của anhhh 🌸</p></div>
+
+  <div class="memory-item"><img src="https://i.postimg.cc/YCp9fM7Y/IMG-7337.jpg"><p class="desc">Không biết em biết không nhma sau hôm em xa a là 1050 ngày 💕</p></div>
+  <div class="memory-item"><img src="https://media.istockphoto.com/id/465458157/vector/heart.jpg?s=612x612&w=0&k=20&c=aALH4fh06JK8_znTw6s_RycsZjWHrsgtvIF-YbwLVJU="><p class="desc">to be continue! em biết tại sao chỗ này để trống không? Vì chúng mình sẽ viết thêm nhiều kỉ niệm hơn nữaaaa trong tương laiiiii đóooooo</p></div>
+</div>
+  </div>
+
+  <!-- ReadMe section với video Google Drive -->
+  <div class="section" id="ReadMe">
+    <p>Nè đọc có đúng ngày hong vậy, phần này là phần buồn lắm đó. Toàn là tâm tư mà bữa giờ anh nghĩ không á nha nên là có gì thì ráng nghe hết điiii nhó. Nói trước là siuuuu siiuuuuuu buồnnnn và có khi đau lòng đóoooo 💌</p>
+    <iframe 
+        src="https://drive.google.com/file/d/1MXNYCf10QrKbpC0jPrSv_thIyuwJ2pyr/preview" 
+        style="width:100%; height:450px; border:0; border-radius:16px;" 
+        allowfullscreen 
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+    </iframe>
+  </div>
+
+  <div class="footer">(made with love) usoffcourt</div>
+</div>
+
+<script>
+const USER="usoffcourt";
+const PASS="05022023";
+
+function doLogin(){
+  const u=username.value.trim();
+  const p=password.value.trim();
+  const check = document.getElementById("loverCheck").checked;
+
+  if(!check){
+    error.innerText="Bạn phải tick vào ô 'Bạn có phải người yêuuuu anh Thiên thúi nhất hongggg' 💗";
+    return;
+  }
+
+  if(u===USER && p===PASS){
+    loginBox.style.display="none";
+    contentBox.style.display="block";
+  }else{
+    error.innerText="Huhuuuuu em quên ròi dạ 🥲";
+  }
+}
+
+function openTab(id, btn){
+  document.querySelectorAll(".section").forEach(s => s.style.display="none");
+  document.getElementById(id).style.display="block";
+
+  document.querySelectorAll(".nav button").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+
+  const heroImg = document.getElementById("heroImage");
+  if(id === "Home") heroImg.src = "https://i.imgur.com/zn3kUbO.jpeg";
+}
+</script>
+
+</body>
+</html>
